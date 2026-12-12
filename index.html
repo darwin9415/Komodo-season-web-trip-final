@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Admin — Komodo Season Trip</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0A2540">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/img/favicon-32.png">
+<style>
+:root{--navy:#0A2540;--navy-deep:#071B33;--navy2:#10365C;--teal:#0D9488;--teal2:#14B8A6;--teal-bg:#F0FBF9;
+--orange:#F97316;--orange-dark:#EA580C;--orange-bg:#FFF4EC;--bg:#F4F7FA;--white:#fff;--ink:#0F2233;--muted:#5A6B7B;
+--line:#E3EAF0;--red:#DC2626;--red-bg:#FDECEC;--green:#16A34A;--green-bg:#EAF9F0;
+--font:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font);background:var(--bg);color:var(--ink);font-size:15.5px;line-height:1.6}
+a{color:var(--teal);text-decoration:none}
+h1,h2,h3{color:var(--navy);line-height:1.25}
+img{max-width:100%}
+button{font-family:var(--font)}
+.hide{display:none!important}
+/* ---------- login ---------- */
+.login{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;
+background:linear-gradient(160deg,var(--navy-deep),var(--navy) 60%,var(--navy2))}
+.login-card{background:#fff;border-radius:22px;box-shadow:0 24px 60px rgba(0,0,0,.35);padding:34px 30px;width:min(420px,100%)}
+.login-card img{height:44px;margin:0 auto 8px;display:block}
+.login-card h1{font-size:1.35rem;text-align:center}
+.login-card p.sub{text-align:center;color:var(--muted);font-size:.9rem;margin-bottom:22px}
+/* ---------- form ---------- */
+.field{margin-bottom:14px}
+.field label{display:block;font-size:.8rem;font-weight:700;color:var(--muted);margin-bottom:6px}
+input,select,textarea{width:100%;border:1.5px solid var(--line);border-radius:11px;padding:12px 14px;
+font:600 .95rem var(--font);color:var(--ink);background:#fff}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 3px rgba(13,148,136,.14)}
+textarea{min-height:110px;resize:vertical}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;cursor:pointer;border-radius:12px;
+font:700 .93rem var(--font);padding:13px 22px;transition:filter .15s,transform .15s}
+.btn:active{transform:translateY(1px)}
+.btn-primary{background:linear-gradient(135deg,var(--orange),var(--orange-dark));color:#fff;width:100%}
+.btn-teal{background:var(--teal);color:#fff}
+.btn-outline{background:#fff;color:var(--navy);border:1.5px solid var(--line)}
+.btn-danger{background:var(--red);color:#fff}
+.btn-sm{padding:8px 14px;font-size:.83rem;border-radius:9px}
+.msg{border-radius:11px;padding:12px 15px;font-size:.9rem;font-weight:600;margin-bottom:14px}
+.msg.err{background:var(--red-bg);color:#B42318}
+.msg.ok{background:var(--green-bg);color:#166534}
+/* ---------- shell ---------- */
+.app{display:grid;grid-template-columns:232px 1fr;min-height:100vh}
+.side{background:linear-gradient(180deg,var(--navy-deep),var(--navy));color:#BCD2DF;padding:18px 14px;position:sticky;top:0;height:100vh;overflow-y:auto}
+.side img{height:34px;margin:2px 4px 18px}
+.side a.nav-i{display:flex;align-items:center;gap:11px;color:#BCD2DF;font-weight:600;font-size:.92rem;
+padding:11px 13px;border-radius:11px;margin-bottom:3px;cursor:pointer}
+.side a.nav-i.on,.side a.nav-i:hover{background:rgba(255,255,255,.12);color:#fff}
+.side .side-foot{margin-top:20px;padding-top:14px;border-top:1px solid rgba(255,255,255,.14)}
+.main{padding:22px clamp(14px,3vw,34px) 60px;max-width:100%;overflow-x:hidden}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px}
+.topbar h1{font-size:1.35rem}
+.topbar .who{font-size:.8rem;color:var(--muted);text-align:end}
+.burger{display:none;background:var(--navy);color:#fff;border:0;border-radius:10px;padding:10px 12px;font-size:1.2rem;cursor:pointer}
+/* ---------- kartu & tabel ---------- */
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:16px;box-shadow:0 1px 3px rgba(7,27,51,.05)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px}
+.stat b{display:block;font-size:1.45rem;color:var(--navy);font-family:var(--font)}
+.stat span{font-size:.78rem;color:var(--muted);font-weight:600}
+.stat.hl{background:linear-gradient(135deg,var(--teal),var(--navy2));border:0}
+.stat.hl b,.stat.hl span{color:#fff}
+.stat.warn{background:linear-gradient(135deg,var(--orange),var(--orange-dark));border:0}
+.stat.warn b,.stat.warn span{color:#fff}
+.tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{width:100%;border-collapse:collapse;font-size:.88rem;min-width:640px}
+th{background:#F0F5F9;color:#33475A;font-size:.74rem;text-transform:uppercase;letter-spacing:.04em;
+text-align:start;padding:10px 12px;white-space:nowrap}
+td{padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:hover td{background:#F8FBFD}
+.badge{display:inline-block;padding:4px 11px;border-radius:99px;font-size:.74rem;font-weight:800;white-space:nowrap}
+.badge.menunggu{background:#FFF7E6;color:#B45309}.badge.dikonfirmasi{background:#E0F2FE;color:#075985}
+.badge.lunas{background:var(--green-bg);color:#166534}.badge.selesai{background:#EDE9FE;color:#5B21B6}
+.badge.dibatalkan{background:var(--red-bg);color:#B42318}.badge.belumbayar{background:#F1F5F9;color:#475569}
+.badge.dpdibayar{background:#FEF3C7;color:#92400E}
+.filt{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px;align-items:flex-end}
+.filt .field{margin:0;flex:1;min-width:140px}
+.filt .btn{flex-shrink:0}
+h2.sec{font-size:1.05rem;margin:26px 0 12px;color:var(--navy)}
+.kv{display:grid;grid-template-columns:150px 1fr;gap:8px 14px;font-size:.92rem}
+.kv dt{font-weight:700;color:var(--muted)}.kv dd{color:var(--ink)}
+.modal{position:fixed;inset:0;background:rgba(7,27,51,.6);z-index:50;display:flex;align-items:flex-end;justify-content:center}
+@media(min-width:700px){.modal{align-items:center}}
+.modal-box{background:#fff;border-radius:22px 22px 0 0;width:min(680px,100%);max-height:88vh;overflow-y:auto;padding:24px}
+@media(min-width:700px){.modal-box{border-radius:22px}}
+.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.modal-head h2{font-size:1.15rem}
+.x{background:#F1F5F9;border:0;border-radius:9px;padding:9px 12px;cursor:pointer;font-size:1rem}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.tabs button{border:1.5px solid var(--line);background:#fff;color:var(--muted);border-radius:99px;padding:8px 16px;font:700 .83rem var(--font);cursor:pointer}
+.tabs button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+pre.json{background:#0B1B2E;color:#9FE8DC;border-radius:12px;padding:14px;font-size:.78rem;overflow-x:auto}
+.help{font-size:.78rem;color:var(--muted);margin-top:6px}
+.empty{padding:30px;text-align:center;color:var(--muted);font-size:.9rem}
+.loading{padding:30px;text-align:center;color:var(--muted)}
+.money{font-variant-numeric:tabular-nums;font-weight:700;color:var(--navy)}
+.row-actions{display:flex;gap:6px;flex-wrap:wrap}
+@media(max-width:960px){
+.app{grid-template-columns:1fr}
+.side{position:fixed;inset:0 auto 0 0;z-index:60;width:250px;transform:translateX(-105%);transition:transform .25s;height:100vh}
+.side.open{transform:none}
+.burger{display:block}
+.main{padding-top:16px}
+.grid4{grid-template-columns:1fr 1fr}
+}
+@media(max-width:640px){
+.grid2{grid-template-columns:1fr}
+.kv{grid-template-columns:120px 1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- ================= LOGIN ================= -->
+<div class="login" id="login-view">
+  <div class="login-card">
+    <img src="../assets/img/logo.svg" alt="Komodo Season Trip">
+    <h1>Dashboard Admin</h1>
+    <p class="sub">Komodo Season Trip Labuan Bajo</p>
+    <div id="login-msg"></div>
+    <form id="login-form">
+      <div class="field"><label for="li-email">Email admin</label>
+        <input id="li-email" type="email" autocomplete="username" required placeholder="komodoseasontriplabuanbajo@gmail.com"></div>
+      <div class="field"><label for="li-pass">Password</label>
+        <input id="li-pass" type="password" autocomplete="current-password" required></div>
+      <button class="btn btn-primary" type="submit" id="li-btn">Masuk</button>
+      <p style="text-align:center;margin-top:14px"><a href="#" id="show-reset">Lupa password?</a></p>
+    </form>
+    <form id="reset-form" class="hide">
+      <div id="reset-msg"></div>
+      <div class="field"><label for="rs-email">Email admin</label><input id="rs-email" type="email" required></div>
+      <div class="field"><label for="rs-code">Kode dari email</label><input id="rs-code" type="text" inputmode="numeric" placeholder="6 digit" class="hide"><div class="help" id="rs-code-help"></div></div>
+      <div class="field"><label for="rs-new">Password baru (min. 8 karakter)</label><input id="rs-new" type="password" class="hide"></div>
+      <button class="btn btn-primary" type="submit" id="rs-btn">Kirim Kode Reset</button>
+      <p style="text-align:center;margin-top:14px"><a href="#" id="show-login">Kembali ke login</a></p>
+    </form>
+    <p class="help" style="margin-top:18px;text-align:center">Halaman ini tidak diindeks mesin pencari.<br>Password tidak disimpan di peramban — hanya token sesi sementara.</p>
+  </div>
+</div>
+
+<!-- ================= APP ================= -->
+<div class="app hide" id="app-view">
+  <aside class="side" id="sidebar">
+    <img src="../assets/img/logo-white.svg" alt="Komodo Season Trip">
+    <a class="nav-i on" data-go="dashboard">📊 Dashboard</a>
+    <a class="nav-i" data-go="bookings">🗓️ Booking</a>
+    <a class="nav-i" data-go="customers">👥 Pelanggan</a>
+    <a class="nav-i" data-go="boats">⛵ Kapal &amp; Trip</a>
+    <a class="nav-i" data-go="finance">💰 Keuangan</a>
+    <a class="nav-i" data-go="expenses">🧾 Biaya Operasional</a>
+    <a class="nav-i" data-go="reviews">⭐ Ulasan</a>
+    <a class="nav-i" data-go="inquiries">✉️ Inquiry</a>
+    <a class="nav-i" data-go="blog">📝 Blog</a>
+    <a class="nav-i" data-go="settings">⚙️ Pengaturan</a>
+    <div class="side-foot">
+      <a class="nav-i" data-go="password">🔑 Ganti Password</a>
+      <a class="nav-i" id="btn-logout">🚪 Keluar</a>
+    </div>
+  </aside>
+  <main class="main">
+    <div class="topbar">
+      <button class="burger" id="burger" aria-label="Menu">☰</button>
+      <h1 id="page-title">Dashboard</h1>
+      <div class="who"><span id="who-email"></span><br>token aktif 8 jam</div>
+    </div>
+    <div id="content"><div class="loading">Memuat…</div></div>
+  </main>
+</div>
+
+
+<script src="../assets/js/config.js?v=2"></script>
+<script>
+/* ============================================================
+ * ADMIN DASHBOARD — Komodo Season Trip
+ * Satu file + views.js. Berkomunikasi dengan Google Apps Script.
+ * Sesi disimpan di sessionStorage (hilang saat tab ditutup).
+ * ============================================================ */
+'use strict';
+
+var API = (typeof KST_API_URL !== 'undefined' && KST_API_URL) ? KST_API_URL : (window.KST_API_URL || '');
+var $ = function (s, c) { return (c || document).querySelector(s); };
+var $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
+
+/* ---------- util ---------- */
+function fmtIDR(n) { return 'Rp ' + String(Math.round(n || 0)).replace(/\B(?=(\d{3})+(?!\d))/g, '.'); }
+function esc(s) {
+  return String(s == null ? '' : s).replace(/[&<>"']/g, function (m) {
+    return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m];
+  });
+}
+function escAttr(s) { return esc(s).replace(/\n/g, '&#10;'); }
+function fmtDate(s) {
+  if (!s) return '-';
+  try { return new Date(s).toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' }); } catch (e) { return String(s); }
+}
+function token() { return sessionStorage.getItem('kst_admin_token') || ''; }
+function isLogged() { return !!token(); }
+
+function api(action, payload) {
+  if (!API) return Promise.reject(new Error('API belum dikonfigurasi. Isi KST_API_URL di assets/js/config.js.'));
+  return fetch(API, {
+    method: 'POST',
+    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+    body: JSON.stringify(Object.assign({ action: action, token: token() }, payload || {})),
+    redirect: 'follow'
+  }).then(function (r) { return r.json(); }).then(function (d) {
+    if (d && d.error === 'unauthorized') { logout(); throw new Error('Sesi berakhir. Silakan login ulang.'); }
+    return d;
+  });
+}
+
+/* ---------- login ---------- */
+function logout() {
+  sessionStorage.removeItem('kst_admin_token');
+  $('#app-view').classList.add('hide');
+  $('#login-view').classList.remove('hide');
+}
+
+$('#login-form').addEventListener('submit', function (e) {
+  e.preventDefault();
+  var msg = $('#login-msg');
+  msg.innerHTML = '<div class="msg">Menghubungi server…</div>';
+  api('adminLogin', { email: $('#li-email').value.trim(), password: $('#li-pass').value })
+    .then(function (d) {
+      if (!d.ok) { msg.innerHTML = '<div class="msg err">' + esc(d.error) + '</div>'; return; }
+      sessionStorage.setItem('kst_admin_token', d.token);
+      startApp();
+    })
+    .catch(function (err) { msg.innerHTML = '<div class="msg err">' + esc(err.message) + '</div>'; });
+});
+
+$('#show-reset').addEventListener('click', function (e) { e.preventDefault(); $('#login-form').classList.add('hide'); $('#reset-form').classList.remove('hide'); });
+$('#show-login').addEventListener('click', function (e) { e.preventDefault(); $('#reset-form').classList.add('hide'); $('#login-form').classList.remove('hide'); });
+
+var resetStage = 1;
+$('#reset-form').addEventListener('submit', function (e) {
+  e.preventDefault();
+  var msg = $('#reset-msg');
+  if (resetStage === 1) {
+    msg.innerHTML = '<div class="msg">Mengirim kode…</div>';
+    api('requestReset', { email: $('#rs-email').value.trim() }).then(function (d) {
+      if (!d.ok) { msg.innerHTML = '<div class="msg err">' + esc(d.error) + '</div>'; return; }
+      resetStage = 2;
+      $('#rs-code').classList.remove('hide');
+      $('#rs-new').classList.remove('hide');
+      $('#rs-btn').textContent = 'Simpan Password Baru';
+      msg.innerHTML = '<div class="msg ok">Kode dikirim ke email admin. Masukkan kode &amp; password baru.</div>';
+    }).catch(function (err) { msg.innerHTML = '<div class="msg err">' + esc(err.message) + '</div>'; });
+  } else {
+    api('doReset', { email: $('#rs-email').value.trim(), code: $('#rs-code').value.trim(), newPassword: $('#rs-new').value })
+      .then(function (d) {
+        if (!d.ok) { msg.innerHTML = '<div class="msg err">' + esc(d.error) + '</div>'; return; }
+        msg.innerHTML = '<div class="msg ok">Password diganti. Silakan login.</div>';
+        setTimeout(function () { $('#show-login').click(); }, 1200);
+      })
+      .catch(function (err) { msg.innerHTML = '<div class="msg err">' + esc(err.message) + '</div>'; });
+  }
+});
+
+/* ---------- navigasi ---------- */
+var VIEW = null;
+$$('.nav-i[data-go]').forEach(function (a) {
+  a.addEventListener('click', function () {
+    go(a.getAttribute('data-go'));
+    $('#sidebar').classList.remove('open');
+  });
+});
+$('#burger').addEventListener('click', function () { $('#sidebar').classList.toggle('open'); });
+$('#btn-logout').addEventListener('click', logout);
+
+var TITLES = {
+  dashboard: 'Dashboard', bookings: 'Booking', customers: 'Pelanggan', boats: 'Kapal & Trip',
+  finance: 'Laporan Keuangan', expenses: 'Biaya Operasional', reviews: 'Ulasan', inquiries: 'Inquiry',
+  blog: 'Blog', settings: 'Pengaturan', password: 'Ganti Password'
+};
+function go(view) {
+  VIEW = view;
+  $$('.nav-i[data-go]').forEach(function (a) { a.classList.toggle('on', a.getAttribute('data-go') === view); });
+  $('#page-title').textContent = TITLES[view] || view;
+  $('#content').innerHTML = '<div class="loading">Memuat…</div>';
+  VIEWS[view]();
+}
+
+function startApp() {
+  if (!isLogged()) return;
+  $('#login-view').classList.add('hide');
+  $('#app-view').classList.remove('hide');
+  $('#who-email').textContent = 'komodoseasontriplabuanbajo@gmail.com';
+  go('dashboard');
+}
+
+/* badge status */
+function badge(status) {
+  var cls = String(status).toLowerCase().replace(/\s+/g, '');
+  return '<span class="badge ' + cls + '">' + esc(status) + '</span>';
+}
+
+/* modal */
+function openModal(title, bodyHtml) {
+  var wrap = document.createElement('div');
+  wrap.className = 'modal';
+  wrap.innerHTML = '<div class="modal-box"><div class="modal-head"><h2>' + esc(title) +
+    '</h2><button class="x" aria-label="Tutup">✕</button></div>' + bodyHtml + '</div>';
+  wrap.addEventListener('click', function (e) { if (e.target === wrap) wrap.remove(); });
+  wrap.querySelector('.x').addEventListener('click', function () { wrap.remove(); });
+  document.body.appendChild(wrap);
+  return wrap;
+}
+</script>
+<script src="views.js?v=1"></script>
+</body>
+</html>
